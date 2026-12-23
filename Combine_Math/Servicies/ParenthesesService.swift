@@ -13,12 +13,10 @@ enum ParenthesesError: Error {
 }
 
 struct ParenthesesInput {
-    let sequence: String
     let pairs: String
 }
 
 struct ParenthesesResult {
-    let sequence: String
     let pairs: Int
     let count: String
 }
@@ -77,14 +75,9 @@ where S.Input == ParenthesesResult,
             return
         }
         
-        let filtered = input.sequence.filter {
-            $0 == "(" || $0 == ")"
-        }
-        
         let count = calculateCatalanNumber(for: pairs)
         
         let result = ParenthesesResult(
-            sequence: String(filtered),
             pairs: pairs,
             count: count
         )

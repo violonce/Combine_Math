@@ -14,12 +14,6 @@ import Observation
 @Observable
 final class SequencesViewModel {
 
-    var parenthesesSequence = "" {
-        didSet {
-            sendInput()
-        }
-    }
-
     var pairsInput = "" {
         didSet {
             sendInput()
@@ -45,7 +39,6 @@ final class SequencesViewModel {
     private func sendInput() {
         inputSubject.send(
             ParenthesesInput(
-                sequence: parenthesesSequence,
                 pairs: pairsInput
             )
         )
@@ -54,7 +47,7 @@ final class SequencesViewModel {
     private func setupBindings() {
         inputSubject
             .debounce(
-                for: .seconds(3),
+                for: .seconds(2),
                 scheduler: DispatchQueue.main
             )
             .map { [service] input in
@@ -62,9 +55,6 @@ final class SequencesViewModel {
                     .catch { _ in
                         Just(
                             ParenthesesResult(
-                                sequence: input.sequence.filter {
-                                    $0 == "(" || $0 == ")"
-                                },
                                 pairs: 0,
                                 count: "0"
                             )

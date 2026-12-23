@@ -17,14 +17,6 @@ struct SequencesView: View {
         VStack(alignment: .leading, spacing: 20) {
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Parentheses Sequence")
-
-                TextField("Enter parentheses", text: $viewModel.parenthesesSequence)
-                    .textFieldStyle(.roundedBorder)
-                    .autocorrectionDisabled()
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
                 Text("Number of Pairs (N)")
 
                 TextField("Enter number of pairs", text: $viewModel.pairsInput)
