@@ -13,36 +13,37 @@ struct FactorialView: View {
     @State private var viewModel = FactorialViewModel()
 
     var body: some View {
-        VStack(spacing: 20) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Number")
-                TextField("Enter number", text: $viewModel.input)
-                    .keyboardType(.numberPad)
-                    .textFieldStyle(.roundedBorder)
-            }
+        // Long factorials need scrolling.
+        ScrollView {
+            VStack(spacing: 20) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Number")
+                    TextField("Enter number", text: $viewModel.input)
+                        .keyboardType(.numberPad)
+                        .textFieldStyle(.roundedBorder)
+                }
 
-            Button("Calculate") {
-                viewModel.calculate()
-            }
-            .buttonStyle(.borderedProminent)
+                Button("Calculate") {
+                    viewModel.calculate()
+                }
+                .buttonStyle(.borderedProminent)
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Factorial")
-                Text(viewModel.factorial)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .textSelection(.enabled)
-            }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Factorial")
+                    Text(viewModel.factorial)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .textSelection(.enabled)
+                }
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Sum of Digits")
-                Text(viewModel.digitSum)
-                    .font(.title)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Sum of Digits")
+                    Text(viewModel.digitSum)
+                        .font(.title)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
-
-            Spacer()
+            .padding()
         }
-        .padding()
         .navigationTitle("Factorial")
     }
 }

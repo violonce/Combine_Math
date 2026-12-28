@@ -19,8 +19,8 @@ final class FactorialViewModel {
 
     var input: String = "100"
 
-    private(set) var factorial: String = "1"
-    private(set) var digitSum: String = "1"
+    private(set) var factorial: String = "—"
+    private(set) var digitSum: String = "—"
     
     // Service and subscriptions are implementation details,
     // so changes to them should not trigger SwiftUI view updates.
@@ -39,14 +39,15 @@ final class FactorialViewModel {
     func calculate() {
         cancellables.removeAll()
 
-        guard let number = Int(input) else {
-            input = "0"
-            digitSum = "0"
-            factorial = "0"
-            return
-        }
+        // Clear the previous result so it never stays next to invalid input.
+        factorial = "—"
+        digitSum = "—"
+
+        guard let number = Int(input) else { return }
 
         service.calculate(upTo: number)
+            // Only N! is displayed, so skip the intermediate values.
+            .last()
             .sink(
                 receiveCompletion: { completion in
                     switch completion {
