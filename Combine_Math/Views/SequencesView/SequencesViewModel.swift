@@ -52,25 +52,14 @@ final class SequencesViewModel {
             )
             .map { [service] input in
                 service.calculate(input: input)
-                    .catch { _ in
-                        Just(
-                            ParenthesesResult(
-                                pairs: 0,
-                                count: "0"
-                            )
-                        )
-                    }
-                    .eraseToAnyPublisher()
+                    .map { Optional($0.count) }
+                    // Invalid or empty input produces no result.
+                    .replaceError(with: nil)
             }
             .switchToLatest()
-            .sink { [weak self] value in
-                guard let self else { return }
-
-                if value.pairs == 0 {
-                    pairsInput = "0"
-                }
-
-                result = value.count
+            .sink { [weak self] count in
+                // Never write back into pairsInput: it would restart the pipeline.
+                self?.result = count ?? "—"
             }
             .store(in: &cancellables)
     }

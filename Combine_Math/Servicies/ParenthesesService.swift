@@ -69,7 +69,7 @@ where S.Input == ParenthesesResult,
             return
         }
         
-        guard let pairs = Int(input.pairs), pairs > 0 else {
+        guard let pairs = Int(input.pairs), pairs >= 0 else {
             subscriber.receive(completion: .failure(.invalidInput))
             self.subscriber = nil
             return
@@ -89,11 +89,12 @@ where S.Input == ParenthesesResult,
     }
     
     // Calculates the Catalan number using dynamic programming.
-    // Reporting overflow prevents incorrect results for large inputs.
+    // BigUInt keeps the result exact beyond the range of Int.
     private func calculateCatalanNumber(for pairs: Int) -> String {
         var catalan = BigUInt(1)
         
-        for n in 1...pairs {
+        // stride yields an empty sequence for N = 0, so C(0) = 1.
+        for n in stride(from: 1, through: pairs, by: 1) {
             // C(n) = C(n-1) * 2 * (2n - 1) / (n + 1)
             //
             // Each division produces an exact integer.
