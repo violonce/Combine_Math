@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		0951198330E25CC100BBA793 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 095118F930DA88A800BBA793 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0951190030DA88A800BBA793;
+			remoteInfo = Combine_Math;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		0951190130DA88A800BBA793 /* Combine_Math.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Combine_Math.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0951197F30E25CC100BBA793 /* Combine_MathTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Combine_MathTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = Combine_Math;
 			sourceTree = "<group>";
 		};
+		0951198030E25CC100BBA793 /* Combine_MathTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Combine_MathTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		095118FE30DA88A800BBA793 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0951197C30E25CC100BBA793 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				0951190330DA88A800BBA793 /* Combine_Math */,
+				0951198030E25CC100BBA793 /* Combine_MathTests */,
 				0951190230DA88A800BBA793 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				0951190130DA88A800BBA793 /* Combine_Math.app */,
+				0951197F30E25CC100BBA793 /* Combine_MathTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = 0951190130DA88A800BBA793 /* Combine_Math.app */;
 			productType = "com.apple.product-type.application";
 		};
+		0951197E30E25CC100BBA793 /* Combine_MathTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0951198530E25CC100BBA793 /* Build configuration list for PBXNativeTarget "Combine_MathTests" */;
+			buildPhases = (
+				0951197B30E25CC100BBA793 /* Sources */,
+				0951197C30E25CC100BBA793 /* Frameworks */,
+				0951197D30E25CC100BBA793 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0951198430E25CC100BBA793 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				0951198030E25CC100BBA793 /* Combine_MathTests */,
+			);
+			name = Combine_MathTests;
+			packageProductDependencies = (
+			);
+			productName = Combine_MathTests;
+			productReference = 0951197F30E25CC100BBA793 /* Combine_MathTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					0951190030DA88A800BBA793 = {
 						CreatedOnToolsVersion = 26.2;
+					};
+					0951197E30E25CC100BBA793 = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = 0951190030DA88A800BBA793;
 					};
 				};
 			};
@@ -100,12 +152,20 @@
 			projectRoot = "";
 			targets = (
 				0951190030DA88A800BBA793 /* Combine_Math */,
+				0951197E30E25CC100BBA793 /* Combine_MathTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		095118FF30DA88A800BBA793 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0951197D30E25CC100BBA793 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +182,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0951197B30E25CC100BBA793 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0951198430E25CC100BBA793 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0951190030DA88A800BBA793 /* Combine_Math */;
+			targetProxy = 0951198330E25CC100BBA793 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0951190A30DA88AB00BBA793 /* Debug */ = {
@@ -310,6 +385,48 @@
 			};
 			name = Release;
 		};
+		0951198630E25CC100BBA793 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V33Y2M2HYU;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "IF.Combine-MathTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Combine_Math.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Combine_Math";
+			};
+			name = Debug;
+		};
+		0951198730E25CC100BBA793 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V33Y2M2HYU;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "IF.Combine-MathTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Combine_Math.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Combine_Math";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -327,6 +444,15 @@
 			buildConfigurations = (
 				0951190D30DA88AB00BBA793 /* Debug */,
 				0951190E30DA88AB00BBA793 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0951198530E25CC100BBA793 /* Build configuration list for PBXNativeTarget "Combine_MathTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0951198630E25CC100BBA793 /* Debug */,
+				0951198730E25CC100BBA793 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
