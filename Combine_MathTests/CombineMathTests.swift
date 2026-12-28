@@ -65,17 +65,27 @@ final class CombineMathTests: XCTestCase {
 
     func testFactorialViewModelClearsResultOnInvalidInput() {
         let viewModel = FactorialViewModel()
-        for input in ["", "abc", "-5"] {
+        for input in ["", "abc", "-5", "101"] {
             viewModel.input = "5"
             viewModel.calculate()
             XCTAssertEqual(viewModel.factorial, "120")
             XCTAssertEqual(viewModel.digitSum, "3")
+            XCTAssertNil(viewModel.errorMessage)
 
             viewModel.input = input
             viewModel.calculate()
             XCTAssertEqual(viewModel.factorial, "—", "input: \(input)")
             XCTAssertEqual(viewModel.digitSum, "—", "input: \(input)")
             XCTAssertEqual(viewModel.input, input)
+            XCTAssertNotNil(viewModel.errorMessage)
         }
+    }
+
+    func testFactorialViewModelAcceptsUpperLimit() {
+        let viewModel = FactorialViewModel()
+        viewModel.input = "100"
+        viewModel.calculate()
+        XCTAssertEqual(viewModel.digitSum, "648")
+        XCTAssertNil(viewModel.errorMessage)
     }
 }

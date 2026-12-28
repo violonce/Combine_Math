@@ -17,7 +17,10 @@ import Combine
 @Observable
 final class FactorialViewModel {
 
+    static let maxNumber = 100
+
     var input: String = "100"
+    private(set) var errorMessage: String?
 
     private(set) var factorial: String = "—"
     private(set) var digitSum: String = "—"
@@ -43,7 +46,12 @@ final class FactorialViewModel {
         factorial = "—"
         digitSum = "—"
 
-        guard let number = Int(input) else { return }
+        errorMessage = nil
+
+        guard let number = Int(input), (0...Self.maxNumber).contains(number) else {
+            errorMessage = "Enter a number from 0 to \(Self.maxNumber)"
+            return
+        }
 
         service.calculate(upTo: number)
             // Only N! is displayed, so skip the intermediate values.

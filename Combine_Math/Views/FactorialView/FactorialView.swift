@@ -28,6 +28,11 @@ struct FactorialView: View {
                 }
                 .buttonStyle(.borderedProminent)
 
+                if let errorMessage = viewModel.errorMessage {
+                    Text(errorMessage)
+                        .foregroundStyle(.red)
+                }
+
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Factorial")
                     Text(viewModel.factorial)
