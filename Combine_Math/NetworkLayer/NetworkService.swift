@@ -9,12 +9,8 @@
 import Foundation
 import Combine
 
-// Centralizes network requests and provides a single entry point
-// for replacing mock responses with real API calls.
-import Foundation
-import Combine
-
 // Simulates remote data loading and centralizes network access.
+// Mock responses can be replaced here with real API calls.
 final class NetworkManager {
 
     static let shared = NetworkManager()

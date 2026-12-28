@@ -12,8 +12,6 @@ struct QueueNode {
     let cost: Int
 }
 
-import Foundation
-
 // Maintains a binary min-heap ordered by path cost.
 struct MinHeap {
     private var elements: [QueueNode] = []

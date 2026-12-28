@@ -1,5 +1,5 @@
 //
-//  Untitled.swift
+//  SequencesViewModel.swift
 //  TestTask
 //
 //  Created by Илья on 22.12.2026.

@@ -10,10 +10,7 @@ import Observation
 import Combine
 
 
-// Service layer provides a single entry point for factorial calculations.
-// It hides the Publisher implementation from the ViewModel.
-// If the calculation algorithm changes in the future,
-// the ViewModel won't need to be modified.
+// Validates input and prepares factorial results for the view.
 @Observable
 final class FactorialViewModel {
 
@@ -37,8 +34,7 @@ final class FactorialViewModel {
         self.service = service
     }
 
-    // Service and subscriptions are implementation details,
-    // so changes to them should not trigger SwiftUI view updates.
+    // Validates the input and starts a new calculation.
     func calculate() {
         cancellables.removeAll()
 

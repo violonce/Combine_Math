@@ -22,8 +22,12 @@ final class CitiesViewModel {
     private(set) var cities: [City] = []
     private(set) var loadingState: LoadingState = .idle
 
-    var selectedSource = ""
-    var selectedDestination = ""
+    var selectedSource = "" {
+        didSet { resetResult() }
+    }
+    var selectedDestination = "" {
+        didSet { resetResult() }
+    }
 
     private(set) var pathResult = "—"
     private(set) var errorMessage: String?
@@ -62,14 +66,19 @@ final class CitiesViewModel {
             .store(in: &cancellables)
     }
 
+    // Clears the result that belongs to a previous request.
+    private func resetResult() {
+        errorMessage = nil
+        pathResult = "—"
+    }
+
     func findShortestPath() {
         guard !selectedSource.isEmpty,
               !selectedDestination.isEmpty else {
             return
         }
 
-        errorMessage = nil
-        pathResult = "—"
+        resetResult()
 
         let request = PathRequest(
             source: selectedSource,
