@@ -25,6 +25,9 @@ struct ParenthesesResult {
 // Keeps ViewModel independent from the concrete Publisher implementation.
 final class ParenthesesService {
 
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
+
     func calculate(input: ParenthesesInput) -> ParenthesesPublisher {
         ParenthesesPublisher(input: input)
     }
@@ -55,6 +58,9 @@ struct ParenthesesPublisher: Publisher {
 private final class ParenthesesSubscription<S: Subscriber>: Subscription
 where S.Input == ParenthesesResult,
       S.Failure == ParenthesesError {
+
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
     
     private var subscriber: S?
     private let input: ParenthesesInput

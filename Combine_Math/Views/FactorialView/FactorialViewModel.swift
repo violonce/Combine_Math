@@ -14,6 +14,9 @@ import Combine
 @Observable
 final class FactorialViewModel {
 
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
+
     static let maxNumber = 100
 
     var input: String = "100"

@@ -23,6 +23,9 @@ struct FactorialValue {
 // the ViewModel won't need to be modified.
 final class FactorialService {
 
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
+
     // Create a publisher for factorial calculation.
     func calculate(upTo number: Int) -> FactorialPublisher {
         FactorialPublisher(maxNumber: number)
@@ -65,6 +68,9 @@ struct FactorialPublisher: Publisher {
 final class FactorialSubscription<S: Subscriber>: Subscription
 where S.Input == FactorialValue,
       S.Failure == FactorialError {
+
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
 
     private var subscriber: S?
     private let maxNumber: Int

@@ -16,6 +16,9 @@ enum AppScreen: Hashable {
 
 final class Coordinator: ObservableObject {
 
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
+
     @Published var path = NavigationPath()
 
     // Navigate to the selected screen.

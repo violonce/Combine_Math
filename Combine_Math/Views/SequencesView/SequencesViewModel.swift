@@ -14,6 +14,9 @@ import Observation
 @Observable
 final class SequencesViewModel {
 
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
+
     var pairsInput = "" {
         didSet {
             sendInput()

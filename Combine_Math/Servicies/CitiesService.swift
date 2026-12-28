@@ -23,6 +23,9 @@ enum ShortestPathError: Error {
 // Provides reusable shortest-path calculations through a custom Publisher.
 final class CitiesService {
 
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
+
     func findShortestPath(
         cities: [City],
         request: PathRequest
@@ -61,6 +64,9 @@ struct ShortestPathPublisher: Publisher {
 private final class ShortestPathSubscription<S: Subscriber>: Subscription
 where S.Input == PathResult,
       S.Failure == ShortestPathError {
+
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
 
     private var subscriber: S?
     private let cities: [City]

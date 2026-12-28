@@ -13,6 +13,9 @@ import Observation
 @Observable
 final class CitiesViewModel {
 
+    // Workaround for swiftlang/swift#87316: an isolated deinit crashes XCTest on iOS 26.2.
+    nonisolated deinit {}
+
     enum LoadingState {
         case idle
         case loading
